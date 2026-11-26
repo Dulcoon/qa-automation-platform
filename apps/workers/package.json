@@ -1,0 +1,23 @@
+{
+  "name": "@qa-platform/workers",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev:discovery": "tsx watch --env-file-if-exists=../../.env src/discovery-worker.ts",
+    "dev:execution": "tsx watch --env-file-if-exists=../../.env src/execution-worker.ts",
+    "start:discovery": "node --env-file-if-exists=../../.env dist/discovery-worker.js",
+    "start:execution": "node --env-file-if-exists=../../.env dist/execution-worker.js"
+  },
+  "dependencies": {
+    "@qa-platform/ai-provider-adapter": "0.1.0",
+    "@qa-platform/browser-core": "0.1.0",
+    "@qa-platform/shared-types": "0.1.0",
+    "@qa-platform/test-step-schema": "0.1.0",
+    "bullmq": "^6.7.10",
+    "ioredis": "^6.1.0",
+    "playwright": "^1.65.1"
+  }
+}
+

@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "references": [
+    { "path": "../../packages/shared-types" },
+    { "path": "../../packages/test-step-schema" },
+    { "path": "../../packages/db" },
+    { "path": "../../packages/browser-core" },
+    { "path": "../../packages/ai-provider-adapter" }
+  ],
+  "include": ["src"]
+}
+

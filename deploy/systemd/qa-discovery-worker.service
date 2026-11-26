@@ -1,0 +1,23 @@
+[Unit]
+Description=QA Automation Platform Playwright Discovery Worker
+After=network.target redis-server.service qa-api.service
+
+[Service]
+Type=simple
+User=qa-worker
+Group=qa-worker
+WorkingDirectory=/opt/qa-automation-platform
+EnvironmentFile=/etc/qa-platform/worker.env
+ExecStart=/usr/bin/node /opt/qa-automation-platform/apps/workers/dist/discovery-worker.js
+Restart=always
+RestartSec=5
+MemoryMax=2500M
+CPUQuota=150%
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/qa-platform/artifacts /tmp
+
+[Install]
+WantedBy=multi-user.target
+

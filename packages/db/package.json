@@ -1,0 +1,23 @@
+{
+  "name": "@qa-platform/db",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "db:generate": "node --env-file-if-exists=../../.env ../../node_modules/.bin/drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=../../.env ../../node_modules/.bin/drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@qa-platform/shared-types": "0.1.0",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.10",
+    "drizzle-kit": "^0.31.11"
+  }
+}
+

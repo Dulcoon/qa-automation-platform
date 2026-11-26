@@ -1,0 +1,20 @@
+[Unit]
+Description=QA Automation Platform TanStack Start Web UI
+After=network.target qa-api.service
+
+[Service]
+Type=simple
+User=qa-app
+Group=qa-app
+WorkingDirectory=/opt/qa-automation-platform/apps/web
+EnvironmentFile=/etc/qa-platform/web.env
+ExecStart=/usr/bin/node /opt/qa-automation-platform/apps/web/server.mjs
+Restart=always
+RestartSec=5
+MemoryMax=1000M
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    { "path": "../../packages/shared-types" },
+    { "path": "../../packages/test-step-schema" },
+    { "path": "../../packages/browser-core" },
+    { "path": "../../packages/ai-provider-adapter" }
+  ],
+  "include": ["src"]
+}
+

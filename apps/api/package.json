@@ -1,0 +1,30 @@
+{
+  "name": "@qa-platform/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts",
+    "start": "node --env-file-if-exists=../../.env dist/main.js",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.6.2",
+    "@nestjs/core": "^12.6.2",
+    "@nestjs/platform-express": "^12.6.2",
+    "@qa-platform/ai-provider-adapter": "0.1.0",
+    "@qa-platform/browser-core": "0.1.0",
+    "@qa-platform/db": "0.1.0",
+    "@qa-platform/shared-types": "0.1.0",
+    "@qa-platform/test-step-schema": "0.1.0",
+    "bullmq": "^6.7.10",
+    "drizzle-orm": "^0.45.4",
+    "ioredis": "^6.1.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-esm/
+dist-test/
+.output/
+.vinxi/
+.tanstack/
+.env
+.env.local
+*.tsbuildinfo
+artifacts/
+tmp/
+.DS_Store
+docs/*

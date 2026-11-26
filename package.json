@@ -1,0 +1,29 @@
+{
+  "name": "qa-automation-platform",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build:packages && npm run build:apps",
+    "build:packages": "tsc -b packages/shared-types packages/test-step-schema packages/db packages/browser-core packages/ai-provider-adapter && npm --workspace=packages/shared-types run build:esm",
+    "build:apps": "npm --workspace=apps/api run build && npm --workspace=apps/workers run build && npm --workspace=apps/web run build",
+    "typecheck": "npm run build:packages && npm --workspace=apps/api run typecheck && npm --workspace=apps/workers run typecheck && npm --workspace=apps/web run typecheck",
+    "test": "npm --workspace=packages/test-step-schema run test && npm --workspace=packages/browser-core run test && npm --workspace=packages/db run test && npm --workspace=apps/api run test",
+    "dev": "npm run build:packages && node scripts/dev-all.mjs",
+    "dev:api": "npm --workspace=apps/api run dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "dev:worker:discovery": "npm --workspace=apps/workers run dev:discovery",
+    "dev:worker:execution": "npm --workspace=apps/workers run dev:execution",
+    "db:generate": "npm --workspace=packages/db run db:generate",
+    "db:migrate": "npm --workspace=packages/db run db:migrate"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  }
+}
+
